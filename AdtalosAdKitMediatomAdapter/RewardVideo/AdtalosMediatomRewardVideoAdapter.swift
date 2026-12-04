@@ -62,9 +62,6 @@ public class AdtalosMediatomRewardVideoAdapter: SFBaseManager {
       return
     }
     rewardVideoAd.sendLossNotice(.priceLowFilter)
-    DispatchQueue.main.async {
-      rewardVideoAd.destroy()
-    }
   }
 
   public override func biddingAdSuccess(withPrice price: String, secondPrice: String) {

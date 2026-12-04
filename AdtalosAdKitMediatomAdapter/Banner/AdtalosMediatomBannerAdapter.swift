@@ -68,9 +68,6 @@ public class AdtalosMediatomBannerAdapter: SFBaseManager {
       return
     }
     bannerAd.sendLossNotice(.priceLowFilter)
-    DispatchQueue.main.async {
-      bannerAd.destroy()
-    }
   }
 
   public override func biddingAdSuccess(withPrice price: String, secondPrice: String) {
@@ -145,11 +142,12 @@ private final class AdtalosMediatomBannerAdapterListener: NSObject, Listener {
   func onBeforeRequest() {}
 
   func onLoaded() {
-    guard let manager, let banner = manager.bannerAd, banner.isLoaded else { return }
+    guard let manager, let banner = manager.bannerAd else { return }
     DispatchQueue.main.async {
-      if let v = banner.view, let parent = manager.parentView {
-        v.frame = parent.bounds
-        parent.addSubview(v)
+      guard let bannerView = banner.view else { return }
+      if let parent = manager.parentView {
+        bannerView.frame = parent.bounds
+        parent.addSubview(bannerView)
       }
       manager.deliverLoaded()
     }

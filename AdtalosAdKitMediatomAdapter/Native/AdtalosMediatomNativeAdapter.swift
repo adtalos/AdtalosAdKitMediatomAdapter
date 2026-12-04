@@ -126,9 +126,6 @@ public class AdtalosMediatomNativeAdapter: SFBaseManager {
       return
     }
     ad.sendLossNotice(.priceLowFilter)
-    DispatchQueue.main.async {
-      ad.destroy()
-    }
   }
 
   public override func biddingAdSuccess(withPrice price: String, secondPrice: String) {
@@ -189,7 +186,7 @@ public class AdtalosMediatomNativeAdapter: SFBaseManager {
     feed.adTitle = response.title
     feed.adContent = response.desc
     feed.buttonText = response.buttonText
-    feed.imageUrl = response.imageURL
+    feed.imageUrl = response.imageURL.isEmpty ? response.imageURLList.first : response.imageURL
     feed.iconUrl = response.iconURL
     feed.logoUrl = response.logoURL
     feed.imageWidth = Double(response.imageWidth)
@@ -207,9 +204,6 @@ public class AdtalosMediatomNativeAdapter: SFBaseManager {
     if response.hasVideo, let videoView = response.videoView {
       feed.mediaView = videoView
     }
-    feed.icon = response.icon
-    feed.bgImage = response.image
-    feed.logo = response.logo
     feed.adOriginName = "广告"
     feed.adType = baseModel.adv_id
     let payload = AdtalosMediatomNativeAdPayload()

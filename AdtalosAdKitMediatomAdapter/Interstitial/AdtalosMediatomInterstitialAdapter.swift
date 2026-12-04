@@ -50,9 +50,6 @@ public class AdtalosMediatomInterstitialAdapter: SFBaseManager {
       return
     }
     interstitialAd.sendLossNotice(.priceLowFilter)
-    DispatchQueue.main.async {
-      interstitialAd.destroy()
-    }
   }
 
   public override func biddingAdSuccess(withPrice price: String, secondPrice: String) {

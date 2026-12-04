@@ -113,9 +113,6 @@ public class AdtalosMediatomSplashAdapter: SFBaseManager {
       return
     }
     splashAd.sendLossNotice(.priceLowFilter)
-    DispatchQueue.main.async {
-      splashAd.destroy()
-    }
   }
 
   public override func biddingAdSuccess(withPrice price: String, secondPrice: String) {
