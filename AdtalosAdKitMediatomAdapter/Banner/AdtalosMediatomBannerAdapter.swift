@@ -51,14 +51,13 @@ public class AdtalosMediatomBannerAdapter: SFBaseManager {
 
   public override func showBannerAd(with view: UIView) {
     DispatchQueue.main.async { [weak self] in
-      guard let self, let banner = self.bannerAd else { return }
-      self.parentView?.frame = view.bounds
-      if let parent = self.parentView {
-        view.addSubview(parent)
-      }
-      if let v = banner.view {
-        v.frame = self.parentView?.bounds ?? view.bounds
-        self.parentView?.addSubview(v)
+      guard let self, let banner = self.bannerAd, let parent = self.parentView else { return }
+      // The host can be a full page. Keep the banner size set when the ad loaded.
+      parent.frame.origin = view.bounds.origin
+      view.addSubview(parent)
+      if let bannerView = banner.view {
+        bannerView.frame = parent.bounds
+        parent.addSubview(bannerView)
       }
     }
   }
